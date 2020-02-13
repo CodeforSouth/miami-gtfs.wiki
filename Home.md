@@ -2,6 +2,7 @@
 title: Miami-Dade County Public Transportation Documentation 1.1 
 ---
 author: 'Alejandra Agredo (CC0: Public Domain) | June 2019
+_This is loving memory of Alejandra who worked on this passionately her open-source worked is being reused and redistributed as a part of this project for City of Miami._
 
 # Introduction
 
