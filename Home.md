@@ -2,16 +2,20 @@
 Miami-Dade County Public Transportation Documentation 1.1 
 ---
 author: 'Alejandra Agredo (CC0: Public Domain) | June 2019
+revised: 'Gregory" | Feb 2020
 _This is loving memory of Alejandra who worked on this passionately her open-source worked is being reused and redistributed as a part of this project for City of Miami._
 
 # Introduction
 
-There are various public transportation systems in Miami-Dade County, each
-belonging to a separate technical cluster of APIs. Many of these systems are
-also run by different operators, such as the Coral Gables Trolley being run by
-the City of Coral Gables as opposed to the Miami Trolley which is contracted to
-a company, and the Metrobus which is run by Miami-Dade Transit. In the following
-documentation, these systems will be grouped as follows (not a complete list of
+Miami-Dade County has different mediums for public transit. Technically each has its own
+ways to access its data with seperate APIs. Many of these also have different operators.
+
+Examples
+ 1. City of Coral Gables -> operator = City of Coral Gables
+ 2. City of Miami -> operator = Miami Trolley
+ 3. Metrobus -> operator = Miami-Dade Transit
+
+The following documentation, these systems will be grouped as follows (not a complete list of
 systems, please see the reference):
 
 -   **TSO Mobile**: Miami-Dade Transit (Contracted buses to LSF Shuttle),
@@ -24,7 +28,7 @@ systems, please see the reference):
 
 -   **Miami-Dade Transit XML Feed**: Miami-Dade Transit (Metrobus, Metrorail, Metromover)
 
--   **Brightline**: Brightline Trains
+-   **Brightline**: Brightline Trains (now Virgin Trains)
 
 Focus on Tri-Rail, Metrorail, and the Metrobus first. Following these
 high-ridership systems should be contracted buses/municipal trolleys, the Coral
@@ -36,7 +40,7 @@ Most recently updated information takes priority over the older data, regardless
 of which source it came from. Vehicles should be properly filtered by name to
 prevent duplicates.
 
-In other cases where data overlaps, such as the Miami Beach Trolley routes, data
+In other cases where data overlap, such as the Miami Beach Trolley routes, data
 from TSO Mobile (the vehicle tracking vendor) takes priority over the route
 shape and stops from Miami-Dade Transit GTFS. Route data from the GTFS should be
 *entirely discarded* for all trolley routes whenever data from TSO Mobile is
@@ -44,7 +48,7 @@ available.
 
 # Discrepancies
 
-There’s inconsistency between the Miami-Dade Transit GTFS and what routes are
+There’s an inconsistency between the Miami-Dade Transit GTFS and what routes are
 actually being serviced. As a result, there are at least 40 routes that do not
 appear on any well-known app like Google Maps or MDT Tracker. Coordination
 between municipalities and the county is poor, and many municipal trolleys have
@@ -110,13 +114,12 @@ provided at <https://github.com/cscape/wayline-config>
 
 # Real-Time Transit (Miami-Dade Transit)
 
-## Metrorail and Metrobus (Transitime)
+## Metrorail and Metrobus (Transit Time)
 
 Since Metrorail and Metrobus AVL data is sent directly to the Transitime server,
 it can be fetched as GTFS Realtime by calling the Transitime Miami-Dade Transit
 feed and using the `/gtfs-rt` endpoint. This data is
-recommended for the Metrorail and Metrobus. When it's unavailable, or missing bus 
-data, then use the Miami-Dade Transit XML Verbose feed as a fallback.
+recommended for the Metrorail and Metrobus. When it's unavailable, or missing bus data, then use the Miami-Dade Transit XML Verbose feed as a fallback.
 
 ### Vehicle Positions
 
@@ -129,10 +132,10 @@ GET https://transitime-api.goswift.ly/api/v1/key/81YENWXv/agency/miami/command/g
 ```
 
 In the second GET request, the `format` parameter can be added to make the
-response return in `json` or `human` (a human-readable version of the default
+response return in `JSON` or `human` (a human-readable version of the default
 protocol buffer response). The response in JSON would look like the following:
 
-```json
+JSON
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
@@ -166,7 +169,7 @@ protocol buffer response). The response in JSON would look like the following:
 ```
 
 **Note:** In the response above, the vehicle ID is also the entity ID. **Any
-vehicle ID that begins with “AT” or “LSF” should be treated specially**, as
+vehicle ID that begins with “AT” or “LSF” should be treated especially**, as
 these vehicles are contracted to a private transportation company and are
 tracked with their own equipment and (sometimes) in addition to Miami-Dade
 Transit AVL equipment. **Not accounting for this will produce false bunching and
@@ -185,7 +188,7 @@ GET https://transitime-api.goswift.ly/api/v1/key/81YENWXv/agency/miami/command/g
 
 The JSON response will be similar to this:
 
-```json
+JSON
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
@@ -235,7 +238,7 @@ not include it unless data from TSO Mobile is unavailable.
 This section applies for the transit systems which use TSO Mobile for fleet
 tracking. Namely, this includes certain Metrobus routes (including 35/35A) and
 many municipal transit systems (see TSO Mobile Agencies in the reference).
-**It’s recommended to ignore GTFS route and stop data when data from TSO Mobile
+**It’s recommended to ignore the GTFS route and stop data when data from TSO Mobile
 is available**, except for Metrobus routes. GTFS files may be slow to update to
 reflect actual route shapes and stops for municipal transit systems. It may be
 used as a fallback in the case that the user is offline.
@@ -244,7 +247,7 @@ used as a fallback in the case that the user is offline.
 
 For all systems **except** Miami-Dade Transit, use the listed routes and data
 from TSO Mobile as-is. This means that routes such as *Coral Way* with Miami
-Trolley should entirely replace the data available on the GTFS. Additionally,
+The trolley should entirely replace the data available on the GTFS. Additionally,
 routes that do not appear in the GTFS such as the *Coconut Grove* route must
 still be available for the end-user to see, regardless of its presence in the
 GTFS feed or not. Other transit systems not present in the GTFS such as
@@ -284,7 +287,7 @@ For trip updates, the stop IDs between the Transitime feed (using GTFS stop IDs)
 are different than that from TSO Mobile’s Route Stops data. How do you account
 for this difference? One way is to merge the data together by mapping identical
 stop names to one another. Since the stop names in TSO Mobile’s data are nearly
-identical to those in the GTFS, mapping between them should be rather simple. To
+identical to those in the GTFS, the mapping between them should be rather simple. To
 account for the situation where the ambiguous ETA with TSO Mobile stops might
 cause problems, it’s recommended to merge TSO Mobile ETAs with the other
 Transitime feed as long as they fall within a time span of up to 1 minute.
@@ -293,7 +296,7 @@ For example, let’s say “Stop X” in TSO Mobile’s API says that there are 
 upcoming arrivals: *2m 39s* (A), *9m 12s* (B), and *16m 43s* (C). Now, the
 Transitime feed says there are also 3 upcoming arrivals: *2m 37s* (A), *17m 1s*
 (C), and *26m 14s* (D). Notice that both list 3 vehicles en route, but this is
-not what actually is happening. In reality, there’s 4 vehicles serving the route
+not what actually is happening. In reality, there are 4 vehicles serving the route
 at a 7-10 minute frequency. Also notice that Vehicle B is not present with the
 Transitime feed, but is on the TSO Mobile feed. Vehicle D is on the Transitime
 feed (meaning it’s tracked with MDT equipment) but not on the TSO Mobile feed.
@@ -304,7 +307,7 @@ to the user, not (A), (A), (B), (C), (C), (D).
 
 ### TSO Public Transportation
 
-The TSO Mobile Public Transit feed is the only URL needed, since all data passed
+The TSO Mobile Public Transit feed is the only URL needed since all data passed
 to it is in the form of parameters. Responses will be returned as string-encoded
 JSON that will need to be unescaped and parsed. The following are examples of
 real responses from the API:
@@ -333,7 +336,7 @@ GET https://rest.tsoapi.com/PubTrans/GetModuleInfoPublic?key=routes&id=26082
 ##### Example Response
 
 This is the result after parsing the response. The `ID` property here refers to
-the route ID and the `RoutePath` uses standard polyline encoding.
+the route ID and the `RoutePath` use standard polyline encoding.
 
 ```json
 [{
@@ -422,7 +425,7 @@ GET https://rest.tsoapi.com/PubTrans/GetModuleInfoPublic?key=units_location_rout
 
 This is the result after parsing the response. The array of vehicles includes an
 `ID` property which can be used to uniquely identify the vehicle. The `hea` is
-the bearing from 0 to 359. `Tim` is the timestamp when the vehicle’s location
+bearing from 0 to 359. `Tim` is the timestamp when the vehicle’s location
 was last updated. `StopA` represents the previous vehicle stop, and `StopB`
 represents the next stop. If `RealStopID` is not an empty string, then it means
 that the vehicle is currently at that stop.
