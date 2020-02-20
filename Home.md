@@ -1,8 +1,9 @@
 ---
 Miami-Dade County Public Transportation Documentation 1.1 
 ---
-author: 'Alejandra Agredo (CC0: Public Domain) | June 2019
+author: 'Alejandra Agredo | June 2019
 revised: 'Gregory" | Feb 2020
+license: (CC0: Public Domain) 
 
 # Introduction
 
