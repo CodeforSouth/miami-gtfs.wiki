@@ -135,7 +135,7 @@ In the second GET request, the `format` parameter can be added to make the
 response return in `JSON` or `human` (a human-readable version of the default
 protocol buffer response). The response in JSON would look like the following:
 
-JSON
+```JSON
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
@@ -188,7 +188,7 @@ GET https://transitime-api.goswift.ly/api/v1/key/81YENWXv/agency/miami/command/g
 
 The JSON response will be similar to this:
 
-JSON
+```JSON
 {
   "header": {
     "gtfsRealtimeVersion": "2.0",
